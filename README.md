@@ -8,6 +8,14 @@ A compact native VSH performance overlay for PlayStation 3, integrated with webM
 
 *Illustration of the design, not a screenshot or measured benchmark.*
 
+## Real console photographs
+
+| Crysis 3 — earlier Compact beta | Gran Turismo 6 — v0.9.5 Standard |
+| --- | --- |
+| ![RGL Overlay running in Crysis 3 on a physical PS3](photos/crysis-3-earlier-beta.jpg) | ![RGL Overlay v0.9.5 running in Gran Turismo 6 on a second physical PS3](photos/gran-turismo-6-v095.jpg) |
+
+Original photographs supplied by RGL AI Lab, captured on physical consoles (not RPCS3). Re-encoded to JPEG without location metadata. Displayed readings are unchanged. The Crysis 3 image shows an earlier development build; the GT6 image shows the corrected 0.9.5 layout.
+
 ## Hardware validation
 
 The project has been tested on two physical PS3 consoles with 4.93 CEX / Cobra 8.5, webMAN MOD 1.47.48q Full and 1.47.50c. Installer and autonomous startup were verified on the second console. The 0.9.5 Standard build corrected viewport scaling in Gran Turismo 6; the Compact build was also compiled and deployed in the first console's custom staging configuration. The earlier overlay was demonstrated in Crysis 3. Other firmware, DEX and HEN are unqualified.
