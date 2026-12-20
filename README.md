@@ -1,18 +1,19 @@
 # RGL Overlay for PS3
 
-**v1.0 — Pro V4 / Compact 80% — hardware-validated on the RGL test console (2026-12-20)**
+**v1.0.7 — Final / Universal Geometry + HDD — 2026-12-20**
 
-Native VSH performance overlay for PlayStation 3, integrated with webMAN MOD. No external computer is required once configured. The v1.0 binary is the exact build confirmed by the operator in Crysis 3; broader hardware and game qualification is ongoing.
+Native VSH performance overlay for PlayStation 3, integrated with webMAN MOD. No external computer is required once configured. The final release is the exact SPRX deployed on the RGL physical Pro V4 test console.
 
-## Download v1.0
+## Download v1.0.7
 
-| Variant | File | SHA-256 |
-| --- | --- | --- |
-| Pro V4 Compact 80% | [Download SPRX](downloads/RGL-Overlay-1.0-ProV4-80.sprx) | `a8b51540bc57b86902cf65adfe5ab860d9fc539cc9a646607b43e307cf79a7ee` |
+| File | SHA-256 |
+| --- | --- |
+| [Final SPRX](downloads/RGL-Overlay-1.0.7-HDD.sprx) | `0bef5f84e6a47addbb32c2fffbac4182a74c2967ac511f2b3271f242d6f1a775` |
+| [RGL source snapshot and host tests](downloads/RGL-Overlay-1.0.7-source.zip) | `fcd503c65bb656b8140c0a21e88f6b15f4ea0f1f750517b0dab6a647edaec9a7` |
 
-[Manual installation, upgrade and rollback](INSTALL-1.0.md) · [Change log](CHANGELOG.md)
+[Installation, upgrade and rollback](INSTALL-1.0.7.md) · [Change log](CHANGELOG.md)
 
-v1.0 is a native SPRX for manual integration. The archived 0.9.5 PKGs are not v1.0 installers. Do not mix builds or load two overlays simultaneously.
+Manual SPRX integration; no new PKG installer is provided. Do not mix builds or load two overlays simultaneously. The source snapshot excludes third-party dependencies and is not a standalone reproducible build kit.
 
 ## Reset the benchmark in game
 
@@ -23,20 +24,22 @@ v1.0 is a native SPRX for manual integration. The archived 0.9.5 PKGs are not v1
 
 No game-specific button combination is required for resetting. The existing optional webMAN L3+R3 visibility toggle remains separate.
 
-## What's new in 1.0
+## What's new in 1.0.7
 
-- Dynamic, proportional layout using the current PAF drawing surface and a safe coordinate area, instead of extrapolating a fixed 16:9 canvas.
-- A 10-second stable-mode gate after loading or changing XMB/game mode; benchmark warm-up overlaps this gate. Actual wall-clock startup also depends on VSH and the boot script.
-- Native PS menu benchmark reset with a one-shot return delay.
-- One active overlay instance; do not combine manual loading with automatic loading.
-- Live CELL and RSX clocks and temperatures, GDDR3 clock, fan duty and FPS CURRENT / AVERAGE / 1% LOW estimates.
-- FPS figures are based on PAF callback cadence, not independently verified RSX presentation counters. GDDR3 temperature repeats the RSX sensor. No clock or fan policy changes.
+- Automatic top-left anchoring and proportional scaling using native PAF geometry, with safe fallback domains for SD, HD, anamorphic/scaled Full HD, sub-HD and packed surfaces.
+- Native deletion callbacks and membership checks retire and recreate verified widget generations across XMB/game transitions, without the previous four-generation cap. Unknown ownership fails closed.
+- Stable 10-second mode gate with overlapping benchmark warm-up.
+- Native PS menu reset for FPS AVERAGE and FPS 1% LOW; FPS CURRENT remains the live estimate.
+- HDD row below FPS 1% LOW: total filesystem capacity in green, slash, available space in yellow, shared GiB unit. Read-only /dev_hdd0 query every 30 seconds in the diagnostics worker, not the render callback; unavailable values show N/A.
+- Live CELL and RSX clocks and temperatures, GDDR3 clock, fan duty and FPS CURRENT / AVERAGE / 1% LOW estimates. GDDR3 temperature repeats the RSX sensor.
+- Single active native SPRX. No clock, fan or HDD policy modifications.
+- Extended geometry diagnostics report PAF surface, native viewport, layout domain and mode ID when available.
 
-## Hardware validation
+## Hardware validation and scope
 
-On the RGL Pro V4 physical PS3 (4.93 CEX / Cobra 8.5, webMAN MOD 1.47.50c), v1.0 was confirmed in XMB and Crysis 3. Logs show XMB surface 1920x1080, Crysis 3 surface 1280x1080 with a safe 1280x720 layout, completed UI draw and benchmark reset. 76 geometry model cases passed in host tests (SD, HD, anamorphic and packed surface models). These do not prove physical support for every display mode, including 3D. Gran Turismo 6 was previously validated with 0.9.5; its v1.0 retest and further game testing are pending. Other firmware, DEX and HEN remain unqualified.
+RGL Pro V4 physical PS3 (4.93 CEX / Cobra 8.5 / webMAN MOD 1.47.50c). The operator accepted universal geometry in the tested game set, including the previously problematic Gran Turismo 6 and Metal Gear Solid 4 families. Logs established 1920x1080, 1440x1080, 1600x1080, 1280x1080 and 1280x720 PAF surfaces during development. For the final 1.0.7 binary, logs confirm XMB and 720p in-game rendering, native widget retirement, HDD readout and benchmark reset. 10,788 host geometry cases, 10,000 simulated verified ownership cycles and timing, reset, HDD and calibration unit tests passed.
 
-The underlying widget ownership guard still limits abandoned UI generations to four; repeated transitions can require a clean restart. Back up your configuration. Never force-unload a live module. Hardware overhead has not been independently measured.
+The geometry model covers documented PS3 video-mode families, but SD, interlace, stereoscopic 3D and DualView/SimulView have not all been physically qualified. On the RGL console the optional video-mode ID query returned 0; native viewport and fallback geometry remain operational. FPS is an estimate based on PAF callback cadence, not an independently measured RSX presentation counter. Other firmware, DEX and HEN remain unqualified; hardware overhead is not independently measured. Back up the configuration; do not force-unload a live module.
 
 ## Real console photographs
 
@@ -54,7 +57,7 @@ Original photographs supplied by RGL AI Lab, captured on physical consoles (not 
 | Compact 80% | [Download PKG](downloads/RGL-Overlay-0.9.5-Compact-80-TEST.pkg) | `bc755f423e75cb9b858860f8d60f5daefbb67152f75c9bc803972fd8bdfcd210` |
 | Standard 100% | [Download PKG](downloads/RGL-Overlay-0.9.5-Standard-100-TEST.pkg) | `d6639d183eac30ec7a1883e0361f88824dd6b558760cc6eef7e1c18343d1622c` |
 
-These packages are retained for rollback/reference, not for upgrading to v1.0. Source packaging is in progress.
+These packages are retained for rollback/reference, not for upgrading to v1.0.7. The earlier [v1.0 SPRX](downloads/RGL-Overlay-1.0-ProV4-80.sprx) and [v1.0 instructions](INSTALL-1.0.md) remain available for reference.
 
 ## Credits
 
@@ -63,8 +66,8 @@ RGL AI Lab; aldostools and webMAN MOD contributors; TheRouletteBoi and the origi
 
 ## Polski
 
-**RGL Overlay 1.0 Pro V4** to natywna nakładka PS3 z dynamicznym dopasowaniem do powierzchni obrazu, 10-sekundową stabilizacją i resetem benchmarku z menu PS. Fizycznie potwierdzono działanie w Crysis 3; kolejne gry i tryby obrazu są w trakcie kwalifikacji.
+**RGL Overlay 1.0.7 Final** — natywna nakładka PS3: automatyczne skalowanie do lewego górnego rogu, odtwarzanie po przejściu między XMB i grą, statystyki FPS, zegary, temperatury, wentylator oraz pojemność i wolne miejsce HDD. Wiersz HDD: pojemność (zielony) / wolne miejsce (żółty), w GiB. Odczyt co 30 sekund.
 
-**Reset:** podczas gry naciśnij PS, pozostaw menu otwarte około 4 sekund, zamknij je i wróć do gry. Po około 1,5 sekundy od zamknięcia menu średnia FPS i 1% LOW zaczynają gromadzić nowe próbki. FPS CURRENT pozostaje bieżącym oszacowaniem. Nie trzeba naciskać kombinacji przycisków używanych przez grę.
+**Reset 1% LOW:** podczas gry naciśnij PS, pozostaw menu otwarte około 4 sekund (minimum 3), zamknij je i wróć do gry. Po około 1,5 sekundy średnia FPS i 1% LOW zaczną gromadzić nowe próbki. FPS CURRENT pozostaje bieżącym oszacowaniem. Krótka wizyta w menu nie powinna resetować benchmarku. Opcjonalny L3+R3 służy wyłącznie do widoczności nakładki.
 
-Wersja 1.0 jest dostępna jako SPRX, do ręcznej integracji według [instrukcji instalacji](INSTALL-1.0.md). Nie ładuj równocześnie wersji 0.9.5 i 1.0. Pakiety PKG 0.9.5 są archiwalne.
+Wersja finalna jest dostępna jako [SPRX](downloads/RGL-Overlay-1.0.7-HDD.sprx), do ręcznej integracji według [instrukcji instalacji](INSTALL-1.0.7.md). Nie ładuj równocześnie dwóch wersji. Testy na fizycznej konsoli potwierdziły działanie w badanych grach i trybach; wszystkie tryby 3D/SD i inne firmware nie zostały osobno zweryfikowane.

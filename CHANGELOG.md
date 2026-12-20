@@ -1,5 +1,15 @@
 # Change log
 
+## 1.0.7 Final — 2026-12-20
+
+- 1.0.1–1.0.3: native lifecycle work; remove four-generation cap, add delete notifications, verify native ownership and safely recreate widget groups.
+- 1.0.4–1.0.6: correct scaled Full HD placement for GT6/MGS4; generalized viewport-aware geometry, SD/HD/sub-HD and packed mode models, native viewport diagnostics and fallback.
+- 1.0.7: add HDD capacity (green) / free space (yellow) below FPS 1% LOW; GiB values updated by the diagnostics worker every 30 seconds.
+- Preserve PS-menu reset of average and 1% LOW: hold menu open at least 3 seconds, close and allow approximately 1.5 seconds.
+- Hardware: operator accepted tested game geometry; final SPRX logs confirm XMB, 720p in-game drawing, HDD readout, native generation retirement and stats reset.
+- Host: 10,788 geometry cases, 10,000 simulated verified ownership cycles and timing, reset, calibration and HDD unit tests passed. 3D/SD/interlaced/other firmware not fully physically qualified.
+- Final manual SPRX, SHA-256 and RGL-specific source/test snapshot. Earlier builds remain archived.
+
 ## 1.0 — 2026-12-20
 
 - Pro V4 Compact 80% release of the exact hardware-qualified binary.
