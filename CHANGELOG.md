@@ -1,5 +1,14 @@
 # Change log
 
+## 1.0.8 Final — 2026-12-20
+
+- Add green GAME TIME (HH:MM:SS) below HDD: independent monotonic session timer, unaffected by FPS resets, in-game PS menu, pause, visibility toggle and widget recreation.
+- Reset the session timer after two seconds in main XMB; start a new measurement in game mode. Restarting the plugin also starts a new measurement.
+- Add diagnostic session start/end and elapsed-time-at-FPS-reset records.
+- Physical operator acceptance; console log records successful reset at 506 seconds of elapsed game time and session end on exit. XMB, 1280x1080 game surface and HDD readout confirmed.
+- Host game-timer independence, long-session, transient-mode and XMB-exit tests pass; 10,788 geometry and 10,000 simulated lifecycle cases retained. Other firmware and untested display modes remain unqualified.
+- Publish the exact deployed SPRX, source/test snapshot, SHA-256 and revised installation instructions. Retain 1.0.7 for rollback.
+
 ## 1.0.7 Final — 2026-12-20
 
 - 1.0.1–1.0.3: native lifecycle work; remove four-generation cap, add delete notifications, verify native ownership and safely recreate widget groups.
