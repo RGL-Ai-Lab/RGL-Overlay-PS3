@@ -1,6 +1,6 @@
 # RGL Overlay for PS3
 
-**v0.9.5 — hardware-tested beta preview · Downloads pending**
+**v0.9.5 — hardware-tested public beta**
 
 A compact native VSH performance overlay for PlayStation 3, integrated with webMAN MOD. Two sizes: Standard (100%) and Compact (80%). No PC or external server is required after installation.
 
@@ -21,7 +21,7 @@ The project has been tested on two physical PS3 consoles with 4.93 CEX / Cobra 8
 - Unified HD scaling, XMB and in-game layout, native L3+R3 integration.
 - Public default FPS calibration: 0%.
 
-## Planned installation
+## Installation
 
 1. Choose one PKG (80% or 100%); install via Package Manager.
 2. Launch RGL Overlay Setup once, confirm with X, then restart.
@@ -35,7 +35,14 @@ Setup backs up configuration and preserves the original webMAN overlay files. Ex
 
 ## Package status
 
-Both 0.9.5 PKG variants have been built and checksummed. Public binaries and corresponding source are **not uploaded yet** while third-party redistribution provenance is reviewed.
+Choose one of the following packages. Both use the same application ID; installing the other variant and running Setup updates the existing overlay after restart.
+
+| Variant | PKG | SHA-256 |
+| --- | --- | --- |
+| Compact 80% | [Download PKG](https://github.com/RGL-Ai-Lab/RGL-Overlay-PS3/raw/refs/heads/main/downloads/RGL-Overlay-0.9.5-Compact-80-TEST.pkg) | `bc755f423e75cb9b858860f8d60f5daefbb67152f75c9bc803972fd8bdfcd210` |
+| Standard 100% | [Download PKG](https://github.com/RGL-Ai-Lab/RGL-Overlay-PS3/raw/refs/heads/main/downloads/RGL-Overlay-0.9.5-Standard-100-TEST.pkg) | `d6639d183eac30ec7a1883e0361f88824dd6b558760cc6eef7e1c18343d1622c` |
+
+Both downloads are public beta builds, not a stable release. Source packaging is in progress.
 
 ## Credits
 
@@ -43,4 +50,4 @@ RGL AI Lab; aldostools and webMAN MOD contributors; TheRouletteBoi and the origi
 
 ## Polski
 
-RGL Overlay to natywna nakładka PS3, sprawdzana na dwóch fizycznych konsolach. Odczytuje zegary i temperatury, obroty wentylatora oraz przybliżone FPS (PAF). Warianty 80% i 100%. Po jednorazowej instalacji i restarcie ma działać autonomicznie. L3+R3 należy przytrzymać dłużej niż w standardowej nakładce, około dwóch sekund. Temperatura GDDR3 powiela RSX. Wersja beta może powodować zawieszenia i wymagać restartu; nie wymuszaj wyładowania modułu. Pliki PKG i źródła nie zostały jeszcze udostępnione publicznie.
+RGL Overlay to natywna nakładka PS3, sprawdzana na dwóch fizycznych konsolach. Odczytuje zegary i temperatury, obroty wentylatora oraz przybliżone FPS (PAF). Warianty 80% i 100%. Po jednorazowej instalacji i restarcie ma działać autonomicznie. L3+R3 należy przytrzymać dłużej niż w standardowej nakładce, około dwóch sekund. Temperatura GDDR3 powiela RSX. Wersja beta może powodować zawieszenia i wymagać restartu; nie wymuszaj wyładowania modułu. Oba pliki PKG są dostępne w tabeli powyżej. Źródła są przygotowywane do publikacji.
