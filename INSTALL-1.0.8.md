@@ -1,8 +1,16 @@
 # Installation — RGL Overlay 1.0.8 Final
 
-This is the hardware-tested Pro V4 native SPRX, not a PKG installer. For experienced CFW/Cobra/webMAN MOD users. Physical confirmation currently covers the RGL Pro V4 test system (4.93 CEX / Cobra 8.5 / webMAN 1.47.50c).
+The hardware-tested Pro V4 native SPRX is now also bundled in a standalone PKG installer. The renderer is physically qualified on the RGL test configuration; fresh PKG setup/reboot is host-tested only. Physical confirmation currently covers the RGL Pro V4 test system (4.93 CEX / Cobra 8.5 / webMAN 1.47.50c).
 
-## Upgrade / first installation
+## Easy installation (PKG)
+
+1. Download [RGL-Overlay-1.0.8-Final.pkg](downloads/RGL-Overlay-1.0.8-Final.pkg). SHA-256: `639a92c563a1322c3fd6203b41eafbcf9ef85a0fa84096734ff84534262e3ad6`.
+2. Copy to FAT32 USB and install through Package Manager in XMB on compatible CFW/Cobra/webMAN MOD Full. No old PKG or FTP required.
+3. Launch **RGL Overlay 1.0.8 Final** from XMB and press X to install/update. It checks the bundled SPRX, backs up affected files, creates autostart and optional visibility combo, and refuses conflicting configurations it cannot safely migrate. An unrelated L3+R3 custom shortcut is preserved.
+4. Only after a success message, exit and restart PS3. Do not force-unload a live overlay. Allow the stable-mode gate. If STOP appears, do not restart on a transaction error until the backup has been reviewed.
+5. The installer does not change clock, fan or HDD policies. Backup files and transaction records are retained in `/dev_hdd0/tmp/wm_res/RGL_Overlay_Staging/installer108-transaction*`. The PKG setup path has passed host tests but is not yet physically qualified on a fresh console. Manual SPRX installation remains available.
+
+## Manual SPRX upgrade / first installation
 
 1. Back up autoexec.bat, boot_plugins.txt, the existing overlay files and any custom L3+R3 script. Work in XMB, never unload a live overlay during a game.
 2. Transfer [RGL-Overlay-1.0.8-Game-Time.sprx](downloads/RGL-Overlay-1.0.8-Game-Time.sprx) to the console using FTP. Verify SHA-256 before use: `adf3a083435982a095e1d5f6ff6299c36ad7e34a63f27b81648d6de4a482697a`.

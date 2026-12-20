@@ -2,6 +2,8 @@
 
 ## 1.0.8 Final — 2026-12-20
 
+- Add standalone PKG (RGLPO0001) embedding the identical qualified SPRX, with XMB setup, one-button installation/update, verified payload, backup journal, supported legacy-script migration and duplicate-load guards. Host tests passed for fresh setup, idempotency, legacy update and conflict handling; physical fresh PKG installation/reboot remains pending. No changes to the renderer.
+
 - Add green GAME TIME (HH:MM:SS) below HDD: independent monotonic session timer, unaffected by FPS resets, in-game PS menu, pause, visibility toggle and widget recreation.
 - Reset the session timer after two seconds in main XMB; start a new measurement in game mode. Restarting the plugin also starts a new measurement.
 - Add diagnostic session start/end and elapsed-time-at-FPS-reset records.

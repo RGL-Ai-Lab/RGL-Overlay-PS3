@@ -8,12 +8,13 @@ Native VSH performance overlay for PlayStation 3, integrated with webMAN MOD. No
 
 | File | SHA-256 |
 | --- | --- |
+| [PKG installer (hardware setup test pending)](downloads/RGL-Overlay-1.0.8-Final.pkg) | `639a92c563a1322c3fd6203b41eafbcf9ef85a0fa84096734ff84534262e3ad6` |
 | [Final SPRX](downloads/RGL-Overlay-1.0.8-Game-Time.sprx) | `adf3a083435982a095e1d5f6ff6299c36ad7e34a63f27b81648d6de4a482697a` |
 | [RGL source snapshot and host tests](downloads/RGL-Overlay-1.0.8-source.zip) | `fd6f4fdb369c45d4fa7a3985fa4f6771a8f9774632cec3cfb37ae757df32e0f4` |
 
 [Installation, upgrade and rollback](INSTALL-1.0.8.md) · [Change log](CHANGELOG.md)
 
-Manual SPRX integration; no new PKG installer is provided. Do not mix builds or load two overlays simultaneously. The source snapshot excludes third-party dependencies and is not a standalone reproducible build kit.
+**Easy installation (PKG):** copy the PKG to FAT32 USB, install through Package Manager in XMB, launch RGL Overlay, press X to install/update, exit and restart PS3 after a successful result. No previous release or FTP is required. The installer embeds the exact hardware-tested 1.0.8 SPRX; fresh PKG setup/reboot is host-tested only and awaits physical qualification. Requires compatible CFW/Cobra/webMAN MOD Full. Do not mix builds or load two overlays simultaneously. The source snapshot excludes third-party dependencies and is not a standalone reproducible build kit.
 
 ## Reset the benchmark in game
 
@@ -71,4 +72,4 @@ RGL AI Lab; aldostools and webMAN MOD contributors; TheRouletteBoi and the origi
 
 **Reset 1% LOW:** podczas gry naciśnij PS, pozostaw menu otwarte około 4 sekund (minimum 3), zamknij je i wróć do gry. Po około 1,5 sekundy średnia FPS i 1% LOW zaczną gromadzić nowe próbki. FPS CURRENT pozostaje bieżącym oszacowaniem, a GAME TIME nadal odlicza czas. Krótka wizyta w menu nie powinna resetować benchmarku. Opcjonalny L3+R3 służy wyłącznie do widoczności nakładki.
 
-Wersja finalna jest dostępna jako [SPRX](downloads/RGL-Overlay-1.0.8-Game-Time.sprx), do ręcznej integracji według [instrukcji instalacji](INSTALL-1.0.8.md). Nie ładuj równocześnie dwóch wersji. Testy na fizycznej konsoli potwierdziły działanie w badanych grach i trybach; wszystkie tryby 3D/SD i inne firmware nie zostały osobno zweryfikowane.
+Wersja finalna jest dostępna również jako [instalator PKG](downloads/RGL-Overlay-1.0.8-Final.pkg): zainstaluj przez Package Manager, uruchom RGL Overlay, naciśnij X, po komunikacie sukcesu wyjdź i zrestartuj PS3. Instalator jest po testach programowych; czysta instalacja na fizycznej konsoli jeszcze oczekuje na kwalifikację. Dostępny jest także [SPRX](downloads/RGL-Overlay-1.0.8-Game-Time.sprx), do ręcznej integracji według [instrukcji instalacji](INSTALL-1.0.8.md). Nie ładuj równocześnie dwóch wersji. Testy na fizycznej konsoli potwierdziły działanie w badanych grach i trybach; wszystkie tryby 3D/SD i inne firmware nie zostały osobno zweryfikowane.
